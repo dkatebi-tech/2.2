@@ -1,0 +1,5 @@
+-- Legacy setup for dakpm-attachments is intentionally retired.
+-- Do not run the old bucket/policies: the application now expects the private
+-- report-attachments bucket and projects/{projectId}/{filename} object keys.
+-- Review and apply supabase/migrations/20261219_report_attachments.sql
+-- in staging before any production change.

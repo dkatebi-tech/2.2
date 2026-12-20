@@ -1,0 +1,1 @@
+{"name":"dakpm","version":"2.2.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","test":"node --test","test:rls":"node scripts/rls-security-check.mjs"},"dependencies":{"@supabase/supabase-js":"^2.57.0","vite":"^7.0.0"},"devDependencies":{"supabase":"^3.7.0"}}
