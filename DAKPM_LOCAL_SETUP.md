@@ -66,6 +66,8 @@
 
 ## إعداد Supabase المحلي بعد جاهزية Docker
 
+يبني `npm run build:staging` التطبيق فقط عند ضبط `VITE_SUPABASE_URL` على `https://nxlsdfhyutohodstmnem.supabase.co` وضبط مفتاح anon/publishable الخاص بـstaging. يرفض البناء غياب الإعداد أو أي مشروع آخر، ولا تقرأ `.env` لتجاوز الحارس. لا يُستخدم مفتاح `service_role` في الواجهة.
+
 1. بعد تثبيت Docker والتحقق من `docker info`، أبقِ علامة الربط الموجودة في `supabase/.temp/project-ref` كما هي ولا تشغّل CLI من ذلك المسار.
 2. أضف/انسخ migrations المعتمدة للمحلي إلى `supabase-local/supabase/migrations` بعد مراجعة schema الأساسي، ثم ابدأ الخدمات من مساحة العمل المعزولة فقط:
 

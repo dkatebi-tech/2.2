@@ -1,2 +1,5 @@
 [functions.invite-employee]
 verify_jwt = true
+
+[functions.manage-user]
+verify_jwt = true
