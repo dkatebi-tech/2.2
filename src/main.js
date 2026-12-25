@@ -158,7 +158,7 @@ function showProjects(){
  const languageOptions=[['ar','العربية'],['en','English'],['bilingual','العربية + English']]
  let h='<div class="card"><h2>المشاريع</h2>'
  if(projects.length){
-  h+=projects.map(project=>`<div class="item"><b>${esc(project.name)}</b> · ${esc(project.code||'')} · ${esc(project.location||'الموقع غير محدد')}
+  h+=projects.map(project=>`<div class="item"><b>${esc(project.name)}</b>
    ${profile.role==='admin'?`<form class="projectSettingsForm no-print" data-project-id="${esc(project.id)}">
     <label>موقع المشروع<input name="location" value="${esc(project.location||'')}" maxlength="240"></label>
     <div class="row"><label>خط العرض<input name="latitude" type="number" min="-90" max="90" step="any" value="${esc(project.latitude??'')}"></label><label>خط الطول<input name="longitude" type="number" min="-180" max="180" step="any" value="${esc(project.longitude??'')}"></label></div>
@@ -241,7 +241,7 @@ function showProjects(){
 }
 function showReports(){
  reportEditorController=null
- let h='<div class="card"><h2>التقارير اليومية</h2><p class="muted">تُحفظ بيانات التقرير الموسعة داخل details JSONB للحفاظ على توافق السجلات السابقة.</p>'
+ let h='<div class="card"><h2>التقارير اليومية</h2>'
  if(boqLoadError)h+=`<p class="notice">بيانات BOQ غير متاحة: ${esc(boqLoadError)}. يلزم تطبيق ترحيل BOQ في بيئة staging قبل استخدامها.</p>`
  const visibleBoq=boqItems.filter(item=>projects.some(project=>project.id===item.project_id))
  if(visibleBoq.length)h+=`<h3>تقدم بنود BOQ المعتمدة</h3><div class="table-wrap"><table><thead><tr><th>المشروع</th><th>البند</th><th>الوصف</th><th>المعتمد / العقد</th><th>الإنجاز</th></tr></thead><tbody>${visibleBoq.map(item=>`<tr><td>${esc(projects.find(project=>project.id===item.project_id)?.name||'')}</td><td>${esc(item.item_code)}</td><td>${esc(item.description)}</td><td>${esc(item.approved_quantity??0)} / ${esc(item.contract_quantity)} ${esc(item.unit)}</td><td>${esc(item.completion_percent??0)}%</td></tr>`).join('')}</tbody></table></div>`
